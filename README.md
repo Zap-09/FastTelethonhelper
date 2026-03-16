@@ -17,16 +17,22 @@
   ```
 - When you need to download file, 
     ```
-    downloaded_location = await fast_download(client, msg, reply, download_folder, progress_bar_function)
+    downloaded_location = await fast_download(client, msg, reply, download_folder, filename, progress_bar_function)
     ```
     - `client` = Telegram Client(Required)
     - `msg` = The message object which has the file to be downloaded(Required)
-    - `reply` = The message on which you want the progressbar(Optional)
+    - `reply` = The message on which you want the progress bar. Basically you can use a telegram chat message as a progress bar(Optional)
     - `download_folder` = Location where you want file to be downloaded, defaults to ./downloads/ (Optional)
-    - `progress_bar_function` = The function you want to use to display the string in progressbar, it needs to have 2 parameters done bytes and total bytes and must return a desired string, defaults to a function I wrote(Optional)
+    - `filename` = The name you want to download the file as, defaults to attachment filename (Optional)
+    - `progress_bar_function` = You can define a custom progress bar with tqdm(Optional)
+    - `show_progress`= Whether to show the built-in progress bar, defaults to False (Optional)
+    - `description` = Description of the built-in progress bar (Optional)
+    <br>
+  Note: if `reply`, `show_progress` and `progress_bar_function` are all passed in the argument. The priority goes like this <br>
+  `reply`>`progress_bar_function`>`show_progress` 
   
 </br>
-- The function returns the download location.
+- The function returns the download location as a string
 
 </br>
 </br>
@@ -42,14 +48,18 @@
   ```
   - `client` = TelegramClient(Required)
   - `file_location` = Where the file is located(Required)
-  - `reply` = The message object you want the progressbar to appear(Optional)
+  - `reply` = The message on which you want the progress bar. Basically you can use a telegram chat message as a progress bar(Optional)
   - `name` = Name of the file you want while uploading(Optional)
-  - `progress_bar_function` = The function you want to use to display the string in progressbar, it needs to have 2 parameters done bytes and total bytes and must return a desired string, defaults to a function I wrote(Optional)
+  - `progress_bar_function` = You can define a custom progress bar with tqdm(Optional)
+  - `show_progress`= Whether to show the built-in progress bar, defaults to False (Optional)
+  - `description` = Description of the built-in progress bar (Optional)
+
+   Note: if `reply`, `show_progress` and `progress_bar_function` are all passed in the argument. The priority goes like this <br>
+  `reply`>`progress_bar_function`>`show_progress` 
 - This function returns the file object which you can use in send_message in telethon example 
   ``` 
   await bot.send_message(file=<what this function returns>)
   ```
-
 </br>
 </br>
 

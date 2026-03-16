@@ -6,10 +6,10 @@ with open("README.md", "r") as fh:
 
 setup(
     name="FastTelethonhelper",
-    version="1.0.2",
+    version="1.0.3",
     description="Make Telethon files upload/download faster",
     packages=find_packages(),
-    install_requires=["telethon", "telethon-tgcrypto"],
+    install_requires=["telethon", "telethon-tgcrypto","tqdm"],
     classifiers=[
         "Programming Language :: Python :: 3.6",
         "Programming Language :: Python :: 3.7",
